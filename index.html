@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Doctor Shahad ❤️</title>
+
+<style>
+body{
+  margin:0;
+  text-align:center;
+  font-family:Arial;
+  background:linear-gradient(to top,#ffdde1,#ee9ca7);
+  overflow:hidden;
+}
+
+.screen{
+  position:fixed;
+  width:100%;
+  height:100%;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+}
+
+#funnyStart{display:flex;background:rgba(0,0,0,0.7);}
+#funnyStart img{width:150px;border-radius:15px;}
+#funnyStart p{color:white;}
+
+button{
+  padding:12px 25px;
+  margin:10px;
+  border:none;
+  border-radius:8px;
+  background:#ff4b5c;
+  color:white;
+  cursor:pointer;
+  font-size:16px;
+}
+
+/* YES button */
+#yesBtn{
+  position:absolute;
+  transition: transform 0.2s ease;
+}
+
+/* 💥 تكبير مفاجئ */
+.big{
+  transform: scale(1.8);
+}
+
+/* final screen */
+#finalScreen{
+  background: linear-gradient(to bottom,#ffd6e0,#ffb6c1,#ffd6e0);
+  color:#333;
+  animation:pulse 1.2s infinite;
+}
+
+#finalScreen img{
+  width:200px;
+  border-radius:20px;
+  margin-top:20px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+#finalScreen h1{
+  font-size:32px;
+}
+
+/* pulse */
+@keyframes pulse{
+  50%{transform:scale(1.03);}
+}
+
+/* hearts */
+.heart{
+  position:absolute;
+  animation:float 5s linear infinite;
+}
+@keyframes float{
+  0%{transform:translateY(100vh);}
+  100%{transform:translateY(-10vh);}
+}
+
+/* confetti */
+.confetti{
+  position:absolute;
+  width:8px;
+  height:8px;
+  animation:fall 3s linear infinite;
+}
+@keyframes fall{
+  0%{transform:translateY(-10vh);}
+  100%{transform:translateY(100vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div id="funnyStart" class="screen">
+  <img src="her.jpg">
+  <p>Wait… is that you? 😂❤️</p>
+  <button onclick="startApp()">Continue</button>
+</div>
+
+<div id="loading" class="screen">
+  <h2>Loading... ❤️</h2>
+</div>
+
+<div id="hook" class="screen">
+  <h2>This is made just for you ❤️</h2>
+  <button onclick="show('intro')">Continue</button>
+</div>
+
+<div id="intro" class="screen">
+  <h1>Hey Doctor Shahad 💖</h1>
+  <button onclick="show('page1')">Start</button>
+</div>
+
+<div id="page1" class="screen">
+  <h1>Are you upset with me? 😔</h1>
+  <button id="yesBtn" onmouseover="moveYes()" onclick="show('page2')">Yes</button>
+  <button id="noBtn" onmouseover="moveNo()">No</button>
+</div>
+
+<div id="page2" class="screen">
+  <h1>I made something special 💝</h1>
+  <button onclick="show('page3')">Show me</button>
+</div>
+
+<div id="page3" class="screen">
+  <h1>I love you more than anything ❤️</h1>
+  <button onclick="startCountdown()">Continue ❤️</button>
+</div>
+
+<div id="countdownScreen" class="screen">
+  <h2>Wait... something is coming 👀</h2>
+  <div id="count" style="font-size:70px;">3</div>
+</div>
+
+<div id="finalScreen" class="screen">
+  <h1>You are my everything ❤️</h1>
+  <img src="us.jpg">
+</div>
+
+<script>
+
+function show(id){
+  document.querySelectorAll(".screen").forEach(s=>s.style.display="none");
+  document.getElementById(id).style.display="flex";
+}
+
+show("funnyStart");
+
+function startApp(){
+  show("loading");
+  setTimeout(()=>show("hook"),2000);
+}
+
+/* 😂 YES يتحرك + يكبر */
+let yesMoves = 0;
+const messages = [
+  "Catch me 😏",
+  "Not so easy 😂",
+  "Try harder 💨",
+  "Almost there 😜",
+  "Okay okay… 😅"
+];
+
+function moveYes(){
+  const btn = document.getElementById("yesBtn");
+
+  if(yesMoves < 5){
+
+    // 💥 تكبير مفاجئ
+    btn.classList.add("big");
+    setTimeout(()=>btn.classList.remove("big"),200);
+
+    btn.innerText = messages[yesMoves];
+
+    btn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+    btn.style.top  = Math.random() * (window.innerHeight - 50) + "px";
+
+    yesMoves++;
+
+  } else {
+    btn.innerText = "Okay click me ❤️";
+    btn.style.position = "static";
+  }
+}
+
+/* 😈 NO يجري بس ميتقفش */
+function moveNo(){
+  const btn = document.getElementById("noBtn");
+
+  btn.style.position="absolute";
+  btn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+  btn.style.top  = Math.random() * (window.innerHeight - 50) + "px";
+}
+
+/* ❤️ hearts */
+function createHeart(){
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),5000);
+}
+setInterval(createHeart,300);
+
+/* 🎉 confetti */
+function confetti(){
+  for(let i=0;i<100;i++){
+    const c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.backgroundColor=`hsl(${Math.random()*360},100%,50%)`;
+    document.body.appendChild(c);
+  }
+}
+
+/* countdown */
+function startCountdown(){
+  show("countdownScreen");
+  let n=3;
+  let i=setInterval(()=>{
+    n--;
+    count.innerHTML=n;
+    if(n==0){
+      clearInterval(i);
+      show("finalScreen");
+      confetti();
+      setInterval(createHeart,100);
+    }
+  },1000);
+}
+
+</script>
+
+</body>
+</html>
